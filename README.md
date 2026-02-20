@@ -64,11 +64,34 @@ This workspace contains two crates:
 
 ### Updating bindings
 
-New Waybar versions will likely require the bindings to be updated. This can be
-done by running `make clean && make ffi WAYBAR_ROOT=path/to/Waybar`.
+New Waybar versions will likely require the bindings to be updated.
 
 Note that a full Waybar checkout is currently required as the CFFI header isn't
 shipped in the release packages.
+
+Required dependencies:
+
+- `make`
+- `pkg-config`
+- `gtk3`
+- `jq`
+- `meson`
+- `rust-bindgen`
+
+Recommended:
+
+- `rustfmt`
+
+#### Install dependencies
+
+- Archlinux: `pacman -S --needed base-devel gtk3 meson jq rust-bindgen`
+- NixOS: `nix-shell -p pkg-config gnumake gtk3 meson jq rust-bindgen`
+
+#### Update bindings
+
+```sh
+make ffi WAYBAR_ROOT=path/to/Waybar
+```
 
 ### Smoke tests
 
